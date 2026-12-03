@@ -1,0 +1,63 @@
+# Decodo on GitHub
+
+> Open-source clients, integrations, and examples for Decodo: the Web Data API (/scrape, /search, /map, /crawl) and residential, mobile, ISP, and datacenter proxies. Decodo was formerly Smartproxy, operating since 2018 with the same infrastructure.
+
+One Web Data API key works across every official client below. Call the API at `https://data.decodo.com/v1` with `Authorization: Bearer YOUR_API_KEY`. Full documentation is at https://help.decodo.com, machine-readable at https://help.decodo.com/llms.txt, and searchable live over MCP at https://help.decodo.com/mcp.
+
+## Important notes
+
+- The SDK, CLI, and MCP repos are clients for one API, not separate products. SERP, eCommerce, and social scrapers are target templates of `/scrape`, not separate endpoints.
+- `Web-Scraping-API`, `SERP-Scraping-API`, and `Amazon-scraper` hold code samples for the predecessor APIs, which authenticate with `Authorization: Basic`. For new work use the Web Data API clients below.
+- `pobear` is a standalone scraping CLI that runs without a Decodo account. `cli` is the Decodo CLI and needs an API key.
+- Proxy credentials are separate from the Web Data API key: proxies authenticate with a username and password against `gate.decodo.com:7000`.
+
+## Official clients
+
+- [mcp-server](https://github.com/Decodo/mcp-server): MCP server giving any MCP client scrape, search, map, and crawl tools. Hosted at https://mcp.decodo.com/mcp, or run locally with `npx @decodo/mcp-server`.
+- [cli](https://github.com/Decodo/cli): Scrape, search, map, and crawl from a terminal, a script, CI, or a coding agent's shell. Install with `curl -fsSL https://decodo.github.io/cli/install.sh | sh`.
+- [agent-skills](https://github.com/Decodo/agent-skills): Agent Skills that teach coding agents when and how to reach for Decodo. Install in Claude Code with `/plugin marketplace add Decodo/agent-skills`.
+- [sdk-python](https://github.com/Decodo/sdk-python): Python SDK with typed targets and sync, async, and batch methods. `pip install decodo-sdk`, Python 3.10+.
+- [sdk-ts](https://github.com/Decodo/sdk-ts): TypeScript SDK with typed targets across all four endpoints. `npm install @decodo/sdk-ts`.
+- [sdk-go](https://github.com/Decodo/sdk-go): Go SDK with typed, target-specific parameters. `go get github.com/decodo/sdk-go`.
+
+## Framework and platform integrations
+
+- [langchain](https://github.com/Decodo/langchain): LangChain tools and document loader for Python. `pip install langchain-decodo`.
+- [decodo-langchain-ts](https://github.com/Decodo/decodo-langchain-ts): LangChain tools for Node.js.
+- [llama_index](https://github.com/Decodo/llama_index): LlamaIndex readers and agent tools. Load live pages into a RAG pipeline, or give an agent scrape and search tools.
+- [ai-sdk](https://github.com/Decodo/ai-sdk): Tools for the Vercel AI SDK.
+- [google-adk](https://github.com/Decodo/google-adk): Tools for Google ADK agents, with a Gemini research agent example.
+- [crewAI](https://github.com/Decodo/crewAI): Scrape and search tools for CrewAI agents and crews.
+- [n8n-nodes-decodo](https://github.com/Decodo/n8n-nodes-decodo): n8n community node for visual scraping and AI workflows.
+- [zapier](https://github.com/Decodo/zapier): Zapier integration. Fetch pages and run searches inside Zaps, with no code.
+- [cursor-plugin](https://github.com/Decodo/cursor-plugin): Cursor plugin for web scraping, SERP, and eCommerce data.
+- [antigravity-plugin](https://github.com/Decodo/antigravity-plugin): Google Antigravity plugin.
+- [decodo-openclaw-skill](https://github.com/Decodo/decodo-openclaw-skill): OpenClaw skill for scraping any URL.
+- [dsh-web-fetch](https://github.com/Decodo/dsh-web-fetch): DeepSeek Harness plugin putting Decodo behind the built-in `web_fetch` tool.
+
+## Proxy setup examples
+
+- [Decodo](https://github.com/Decodo/Decodo): Rotating residential proxies. Setup, targeting, and code examples across languages.
+- [Selenium](https://github.com/Decodo/Selenium): Proxy authentication for C#, Java, Node.js, Python, and Ruby.
+- [Puppeteer](https://github.com/Decodo/Puppeteer): Proxy authentication example for Node.js.
+- [Scrapy](https://github.com/Decodo/Scrapy): Proxy authentication example for Scrapy spiders.
+- [BeautifulSoup](https://github.com/Decodo/BeautifulSoup): Proxy authentication example for Python.
+- [Cheerio](https://github.com/Decodo/Cheerio): Proxy authentication example for Node.js.
+
+## Open-source tools built on Decodo
+
+- [price-agent](https://github.com/Decodo/price-agent): A price-monitoring agent that decides rather than just logs.
+- [rank-tracker](https://github.com/Decodo/rank-tracker): Self-hosted SEO rank tracker. Organic position, AI Overview citations, featured snippets, across keywords and locations.
+- [github-research](https://github.com/Decodo/github-research): Track trending and emerging repositories, and run keyword research across GitHub.
+- [hackernews-research](https://github.com/Decodo/hackernews-research): Analyze Hacker News stories, their linked pages, and discussion to surface developer trends.
+- [stackoverflow-trends-monitor](https://github.com/Decodo/stackoverflow-trends-monitor): Stack Overflow trend monitoring with tag analytics and pain-point detection.
+- [gpu-price-tracker](https://github.com/Decodo/gpu-price-tracker): Track GPU prices and stock across US stores.
+- [google-lens-scraper](https://github.com/Decodo/google-lens-scraper): Visual search extraction with a built-in web UI for testing.
+
+## Documentation
+
+- [Docs home](https://help.decodo.com/docs/introduction.md): Entry point for every product. Every page is available as Markdown by adding `.md` to its URL.
+- [Web Data API introduction](https://help.decodo.com/docs/web-data-api-introduction.md): The four endpoints, when to use each, authentication, and pricing.
+- [Decodo for AI agents](https://help.decodo.com/docs/for-agents.md): Which endpoint to call, how to authenticate, and which page to read next.
+- [Docs llms.txt](https://help.decodo.com/llms.txt): The documentation index in this same format.
+- [llms-full.txt](https://help.decodo.com/llms-full.txt): Every documentation page's full content in one file, for RAG pipelines.
