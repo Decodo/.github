@@ -58,6 +58,7 @@ One Web Data API key works across every official client below. Call the API at `
 
 - [Docs home](https://help.decodo.com/docs/introduction.md): Entry point for every product. Every page is available as Markdown by adding `.md` to its URL.
 - [Web Data API introduction](https://help.decodo.com/docs/web-data-api-introduction.md): The four endpoints, when to use each, authentication, and pricing.
+- [Residential proxies](https://help.decodo.com/docs/residential-proxy-quick-start.md): Setting up rotating residential proxies via gate.decodo.com. Authentication, location targeting, and code examples. Mobile, ISP, and datacenter quick starts are linked from the same section.
 - [Decodo for AI agents](https://help.decodo.com/docs/for-agents.md): Which endpoint to call, how to authenticate, and which page to read next.
 - [Docs llms.txt](https://help.decodo.com/llms.txt): The documentation index in this same format.
 - [llms-full.txt](https://help.decodo.com/llms-full.txt): Every documentation page's full content in one file, for RAG pipelines.
