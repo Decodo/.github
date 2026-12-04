@@ -1,27 +1,49 @@
-## The web data layer for developers and AI agents
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Decodo/.github/main/assets/decodo-logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/Decodo/.github/main/assets/decodo-logo-light.svg" alt="Decodo" width="200">
+  </picture>
+</p>
 
-Decodo gives you two things: **proxies** you route your own traffic through, and the
-**Web Data API**, a managed endpoint that handles rotation, JavaScript rendering, and
-anti-bot work for you. 115M+ residential IPs, 195+ locations, 99.99% success rate.
+<h3 align="center">The web data layer for developers and AI agents</h3>
 
-Free plan: up to 10K requests a month, no credit card required.
+<p align="center">
+  Proxies you route your own traffic through, and a managed Web Data API that handles<br>
+  rotation, JavaScript rendering, and anti-bot work for you.
+</p>
 
-[Get started](https://dashboard.decodo.com/) · [Documentation](https://help.decodo.com/docs/introduction) · [Web Data API](https://help.decodo.com/docs/web-data-api-introduction) · [Discord](https://discord.com/invite/r3aGGJF5tZ)
+<p align="center">
+  <b>115M+</b> residential IPs &nbsp;·&nbsp; <b>195+</b> locations &nbsp;·&nbsp; <b>99.99%</b> success rate
+</p>
+
+<p align="center">
+  <a href="https://dashboard.decodo.com/"><b>Get started</b></a> &nbsp;·&nbsp;
+  <a href="https://help.decodo.com/docs/introduction">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://help.decodo.com/docs/web-data-api-introduction">Web Data API</a> &nbsp;·&nbsp;
+  <a href="https://help.decodo.com/docs/residential-proxy-quick-start">Proxies</a> &nbsp;·&nbsp;
+  <a href="https://help.decodo.com/docs/code-integration">Proxy integrations</a> &nbsp;·&nbsp;
+  <a href="https://decodo.com/pricing">Pricing</a>
+</p>
+
+<p align="center">
+  <sub>Free plan: up to 10K requests a month, no credit card required. Formerly Smartproxy, operating since 2018.</sub>
+</p>
 
 ---
 
-### One API key, four endpoints
+## Two ways in
 
-| If you need to… | Call | You get |
+### Web Data API — one key, four endpoints
+
+Managed. You send a URL, you get data back. Rotation, JavaScript rendering, and anti-bot
+handling are built in, and you pay only for successful requests.
+
+| Endpoint | Use it to | You get |
 |---|---|---|
-| Read one page, including from sites that block plain requests | `/scrape` | HTML or Markdown for any URL; parsed JSON for 100+ supported targets |
-| Get live search results as data | `/search` | Search results as JSON |
-| Find a site's URLs before you read them | `/map` | Up to 100,000 URLs as JSON |
-| Pull a whole site section | `/crawl` | Markdown or HTML per page, up to 10,000 pages, async |
-
-Every endpoint runs on Decodo's own proxy and anti-bot infrastructure, so an agent can reach
-sites that block plain requests without wiring in a second provider. You pay only for
-successful requests.
+| `/scrape` | Read one page, including from sites that block plain requests | HTML or Markdown for any URL; parsed JSON for 100+ targets |
+| `/search` | Get live search results as data | Search results as JSON |
+| `/map` | Find a site's URLs before you read them | Up to 100,000 URLs as JSON |
+| `/crawl` | Pull a whole site section | Markdown or HTML per page, up to 10,000 pages, async |
 
 ```bash
 curl -X POST 'https://data.decodo.com/v1/scrape' \
@@ -30,9 +52,28 @@ curl -X POST 'https://data.decodo.com/v1/scrape' \
   -d '{"url": "https://ip.decodo.com", "markdown": true}'
 ```
 
+### Proxies — route your own traffic
+
+Unmanaged. You keep your scraper, we give you the IPs. All types share one gateway and
+support country, state, city, and ASN targeting.
+
+| Type | Reach for it when | Docs |
+|---|---|---|
+| **Residential** | Strict sites that block datacenter traffic. Rotating or sticky sessions | [Quick start](https://help.decodo.com/docs/residential-proxy-quick-start) |
+| **Mobile** | The most aggressive anti-bot systems. 3G/4G/5G carrier IPs | [Quick start](https://help.decodo.com/docs/mobile-proxy-quick-start) |
+| **ISP (static residential)** | A stable identity across long sessions | [Pay per GB](https://help.decodo.com/docs/isp-pay-per-gb-proxy-quick-start) · [Dedicated](https://help.decodo.com/docs/dedicated-isp-proxy-quick-start) |
+| **Datacenter** | Speed and low cost on unprotected targets | [Pay per GB](https://help.decodo.com/docs/datacenter-pay-per-gb-proxy-quick-start) · [Dedicated](https://help.decodo.com/docs/dedicated-datacenter-proxy-quick-start) |
+
+```bash
+curl -U 'USERNAME:PASSWORD' -x gate.decodo.com:7000 https://ip.decodo.com/
+```
+
+Want anti-bot handling without building a scraper? [Site Unblocker](https://help.decodo.com/docs/site-unblocker-quick-start)
+is a proxy endpoint with unblocking built in.
+
 ---
 
-### Pick your entry point
+## Pick your entry point
 
 **AI agents and MCP clients** — [`mcp-server`](https://github.com/Decodo/mcp-server)
 
@@ -69,15 +110,9 @@ result = client.web_scraping_api.scrape(
 )
 ```
 
-**Your own proxy traffic** — residential, mobile, ISP, or datacenter
-
-```bash
-curl -U 'USERNAME:PASSWORD' -x gate.decodo.com:7000 https://ip.decodo.com/
-```
-
 ---
 
-### Repositories
+## Repositories
 
 **Official clients**
 
@@ -104,8 +139,10 @@ curl -U 'USERNAME:PASSWORD' -x gate.decodo.com:7000 https://ip.decodo.com/
 
 ---
 
-### Links
-
-[Documentation](https://help.decodo.com/docs/introduction) · [API reference](https://help.decodo.com/api-reference) · [Pricing](https://decodo.com/pricing) · [Dashboard](https://dashboard.decodo.com/) · [Discord](https://discord.com/invite/r3aGGJF5tZ) · [llms.txt](https://help.decodo.com/llms.txt)
-
-Decodo was formerly Smartproxy. Same infrastructure, same proxy pools, operating since 2018.
+<p align="center">
+  <a href="https://help.decodo.com/docs/introduction">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://help.decodo.com/api-reference">API reference</a> &nbsp;·&nbsp;
+  <a href="https://decodo.com/pricing">Pricing</a> &nbsp;·&nbsp;
+  <a href="https://dashboard.decodo.com/">Dashboard</a> &nbsp;·&nbsp;
+  <a href="https://help.decodo.com/llms.txt">llms.txt</a>
+</p>
